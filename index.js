@@ -26,7 +26,10 @@ server.use(async (req, res, next) => {
         });
     }
 });
-
+// Home route
+server.get('/', (req, res) => {
+    res.send('Backend is running successfully!');
+});
 // Routes
 server.use('/transaction', transactionRoute);
 
