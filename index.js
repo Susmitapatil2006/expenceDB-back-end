@@ -1,5 +1,4 @@
 
-
 require('dotenv').config();
 
 const express = require('express');
@@ -20,6 +19,7 @@ server.use(async (req, res, next) => {
         next();
     } catch (error) {
         console.error('Database connection failed:', error);
+
         res.status(500).json({
             status: false,
             message: 'Database connection failed'
@@ -29,6 +29,13 @@ server.use(async (req, res, next) => {
 
 // Routes
 server.use('/transaction', transactionRoute);
+
+// Local server
+if (require.main === module) {
+    server.listen(process.env.PORT || 5000, () => {
+        console.log('Server running on port 5000');
+    });
+}
 
 // Vercel serverless export
 module.exports = server;

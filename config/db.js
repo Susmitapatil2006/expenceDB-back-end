@@ -1,17 +1,28 @@
 
 const mongoose = require('mongoose');
-const dns = require("node:dns/promises");
-dns.setServers(["1.1.1.1", "8.8.8.8"]);
+const dns = require('node:dns');
+
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const connectDB = async () => {
     try {
-        const conn = await mongoose.connect(process.env.MONGO_URL);
+        if (mongoose.connection.readyState === 1) {
+            return;
+        }
 
-        console.log(`Database connected : ${conn.connection.host}`);
+        await mongoose.connect(process.env.MONGO_URL);
+
+        console.log(
+            `Database connected: ${mongoose.connection.host}`
+        );
 
     } catch (error) {
-        console.log(`Database connection error : ${error.message}`);
-        process.exit(1);
+        console.error(
+            'Database connection error:',
+            error.message
+        );
+
+        throw error;
     }
 };
 
