@@ -12,13 +12,13 @@ const connectDB = async () => {
             return;
         }
 
-        if (!process.env.MONGODB_URI) {
-            throw new Error('MONGODB_URI is missing');
+        if (!process.env.MONGO_URL) {
+            throw new Error('MONGO_URL is missing');
         }
 
         if (!connectionPromise) {
             connectionPromise = mongoose.connect(
-                process.env.MONGODB_URI,
+                process.env.MONGO_URL,
                 {
                     serverSelectionTimeoutMS: 10000
                 }
