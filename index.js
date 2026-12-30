@@ -12,24 +12,27 @@ const server = express();
 server.use(cors());
 server.use(bodyParser.json());
 
-// MongoDB connection
+// Home route
+server.get('/', (req, res) => {
+    res.send('Backend is running successfully!');
+});
+
+// MongoDB connection middleware
 server.use(async (req, res, next) => {
     try {
         await connectDB();
         next();
     } catch (error) {
-    console.error('Database connection failed:', error.message);
+        console.error('Database connection failed:', error.message);
 
-    return res.status(500).json({
-        status: false,
-        message: error.message
-    });
-}
-// Home route
-server.get('/', (req, res) => {
-    res.send('Backend is running successfully!');
+        return res.status(500).json({
+            status: false,
+            message: error.message
+        });
+    }
 });
-// Routes
+
+// Transaction routes
 server.use('/transaction', transactionRoute);
 
 // Local server
@@ -39,5 +42,5 @@ if (require.main === module) {
     });
 }
 
-// Vercel serverless export
+// Vercel export
 module.exports = server;
