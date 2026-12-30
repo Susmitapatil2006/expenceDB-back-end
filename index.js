@@ -18,14 +18,13 @@ server.use(async (req, res, next) => {
         await connectDB();
         next();
     } catch (error) {
-        console.error('Database connection failed:', error);
+    console.error('Database connection failed:', error.message);
 
-        res.status(500).json({
-            status: false,
-            message: 'Database connection failed'
-        });
-    }
-});
+    return res.status(500).json({
+        status: false,
+        message: error.message
+    });
+}
 // Home route
 server.get('/', (req, res) => {
     res.send('Backend is running successfully!');
