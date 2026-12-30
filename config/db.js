@@ -10,7 +10,15 @@ const connectDB = async () => {
             return;
         }
 
-        await mongoose.connect(process.env.MONGO_URL);
+        const mongoURI = process.env.MONGODB_URI;
+
+        if (!mongoURI) {
+            throw new Error('MONGODB_URI is not defined');
+        }
+
+        await mongoose.connect(mongoURI, {
+            serverSelectionTimeoutMS: 10000
+        });
 
         console.log(
             `Database connected: ${mongoose.connection.host}`
