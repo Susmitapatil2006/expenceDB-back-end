@@ -1,5 +1,5 @@
 
-const Transaction = require('../models/Transaction');
+const Transaction = require('../models/transaction');
 
 // CREATE TRANSACTION
 exports.createTransaction = async (req, res) => {
